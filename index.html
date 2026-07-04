@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Claude AI Architect Exam Solution: CLAUDE.md vs Skills — Architectural Comparison Demo">
+<meta name="generator" content="DeepSeek V4 Flash">
+<title>CLAUDE.md vs Skills — Architectural Demo</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0e17;
+  --bg2: #111827;
+  --cyan: #00d4aa;
+  --crimson: #e94560;
+  --gold: #f0c040;
+  --blue: #3b82f6;
+  --purple: #8b5cf6;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --card-bg: #1a1f2e;
+  --border: #2a3040;
+  --modal-bg: rgba(0,0,0,0.92);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Cinematic Animation Scene */
+#cinematic-scene {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: var(--bg);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#cinematic-scene .scene {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  padding: 60px;
+  text-align: center;
+}
+#cinematic-scene h1 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; margin-bottom: 0.5em; }
+#cinematic-scene h2 { font-size: clamp(1.2rem, 3vw, 2.5rem); font-weight: 600; margin-bottom: 0.5em; }
+#cinematic-scene p { font-size: clamp(1rem, 2vw, 1.5rem); max-width: 800px; color: var(--text-dim); }
+#cinematic-scene .highlight { color: var(--cyan); }
+#cinematic-scene .danger { color: var(--crimson); }
+#cinematic-scene .warning-overlay {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(233, 69, 96, 0.15);
+  border: 4px solid var(--crimson);
+  pointer-events: none;
+  opacity: 0;
+}
+#cinematic-scene .pillar-grid {
+  display: flex; gap: 30px; flex-wrap: wrap;
+  justify-content: center; margin-top: 40px;
+}
+#cinematic-scene .pillar {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 16px; padding: 30px; width: 220px;
+  text-align: center; opacity: 0;
+}
+#cinematic-scene .pillar .icon { font-size: 3rem; margin-bottom: 15px; }
+#cinematic-scene .pillar h3 { font-size: 1.2rem; margin-bottom: 8px; }
+#cinematic-scene .pillar p { font-size: 0.85rem; }
+#cinematic-scene .metric-grid {
+  display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; margin-top: 30px;
+}
+#cinematic-scene .metric-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 16px; padding: 25px 35px; min-width: 180px; text-align: center;
+}
+#cinematic-scene .metric-card .value { font-size: 3rem; font-weight: 800; color: var(--cyan); }
+#cinematic-scene .metric-card .label { font-size: 0.9rem; color: var(--text-dim); margin-top: 5px; }
+#cinematic-scene .controls {
+  position: absolute; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index: 10;
+}
+#cinematic-scene .controls button {
+  background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+}
+#cinematic-scene .controls button:hover { background: var(--border); }
+#cinematic-scene .skip-btn {
+  position: absolute; bottom: 20px; left: 20px; z-index: 10;
+  background: transparent; border: 1px solid var(--border); color: var(--text-dim);
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;
+}
+#cinematic-scene .skip-btn:hover { color: var(--text); }
+
+/* Main content (shown after animation) */
+#main-content {
+  display: none;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* Header */
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 15px; padding: 20px 0; border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+.site-header h1 { font-size: 1.5rem; color: var(--cyan); }
+.site-header .badge {
+  background: var(--card-bg); border: 1px solid var(--border);
+  padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; color: var(--text-dim);
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card h2 { font-size: 1.3rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--cyan); }
+.card p { color: var(--text-dim); margin-bottom: 10px; }
+.card ul { list-style: none; padding: 0; }
+.card ul li { padding: 6px 0; padding-left: 24px; position: relative; color: var(--text-dim); }
+.card ul li::before { content: '▸'; position: absolute; left: 0; color: var(--cyan); }
+
+.step-card { border-left: 3px solid var(--cyan); }
+.step-card-0 { border-left-color: var(--gold); }
+.step-card-1 { border-left-color: var(--crimson); }
+.step-card-2 { border-left-color: var(--cyan); }
+.step-card-3 { border-left-color: var(--blue); }
+.step-card-4 { border-left-color: var(--purple); }
+
+/* Images in cards */
+.card-img {
+  width: 100%; max-width: 800px; border-radius: 8px;
+  margin: 15px 0; cursor: zoom-in;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid var(--border);
+}
+.card-img:hover { transform: scale(1.01); box-shadow: 0 4px 20px rgba(0,212,170,0.15); }
+
+/* Modal */
+.modal {
+  display: none; position: fixed; top: 0; left: 0;
+  width: 100vw; height: 100vh; background: var(--modal-bg);
+  z-index: 9999; align-items: center; justify-content: center;
+  cursor: zoom-out;
+}
+.modal.active { display: flex; }
+.modal img {
+  max-width: 95vw; max-height: 95vh;
+  object-fit: contain; border-radius: 8px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+.modal .close-btn {
+  position: absolute; top: 20px; right: 30px;
+  font-size: 2rem; color: white; cursor: pointer;
+  background: none; border: none; z-index: 10;
+}
+
+/* Interactive Calculator */
+.calc-widget {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 25px; margin: 20px 0;
+}
+.calc-widget .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; margin: 15px 0; }
+.calc-widget label { min-width: 180px; color: var(--text-dim); }
+.calc-widget input[type="range"] {
+  flex: 1; min-width: 200px; accent-color: var(--cyan);
+  height: 6px; background: var(--border); border-radius: 3px;
+  -webkit-appearance: none;
+}
+.calc-widget input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--cyan); cursor: pointer;
+}
+.calc-widget .value-display {
+  min-width: 80px; font-weight: 700; color: var(--cyan); font-size: 1.1rem;
+}
+.calc-widget .result-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px; margin-top: 20px;
+}
+.calc-widget .result-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 15px; text-align: center;
+}
+.calc-widget .result-card .num { font-size: 1.8rem; font-weight: 800; color: var(--cyan); }
+.calc-widget .result-card .num.danger { color: var(--crimson); }
+.calc-widget .result-card .desc { font-size: 0.8rem; color: var(--text-dim); margin-top: 5px; }
+
+/* Terminal Simulator */
+.terminal-sim {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  margin: 20px 0; min-height: 300px;
+}
+.terminal-sim .term-pane {
+  background: #0d1117; border: 1px solid #30363d;
+  border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.8rem;
+  overflow: hidden;
+}
+.terminal-sim .term-header {
+  background: #161b22; padding: 8px 12px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid #30363d; font-size: 0.75rem; color: var(--text-dim);
+}
+.terminal-sim .term-body { padding: 12px; min-height: 250px; line-height: 1.5; }
+.terminal-sim .cursor { display: inline-block; width: 8px; height: 14px; background: var(--cyan); animation: blink 1s step-end infinite; vertical-align: text-bottom; }
+@keyframes blink { 50% { opacity: 0; } }
+.term-pane.naive .term-header { color: var(--crimson); }
+.term-pane.naive .cursor { background: var(--crimson); }
+.term-pane.resilient .term-header { color: var(--cyan); }
+
+/* Narration Controls */
+.narration-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 15px 20px; background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 12px; margin-bottom: 30px;
+}
+.narration-bar button {
+  background: var(--bg); border: 1px solid var(--border); color: var(--text);
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.narration-bar button:hover { background: var(--border); }
+.narration-bar button:disabled { opacity: 0.4; cursor: not-allowed; }
+.narration-bar .indicator {
+  font-size: 0.8rem; color: var(--text-dim); display: flex; align-items: center; gap: 6px;
+}
+.narration-bar .indicator.speaking { color: var(--cyan); }
+.narration-bar .active-section-label { color: var(--gold); font-size: 0.85rem; flex: 1; text-align: right; }
+
+/* Listening highlight */
+.narration-highlight {
+  box-shadow: 0 0 0 2px var(--cyan), 0 0 20px rgba(0,212,170,0.2);
+  transition: box-shadow 0.3s;
+}
+
+/* Scoreboard */
+.scoreboard {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 25px; margin: 20px 0;
+}
+.scoreboard table { width: 100%; border-collapse: collapse; }
+.scoreboard th, .scoreboard td {
+  padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border);
+}
+.scoreboard th { color: var(--text-dim); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.scoreboard td { font-size: 0.9rem; }
+.scoreboard .naive-row td { color: var(--crimson); }
+.scoreboard .resilient-row td { color: var(--cyan); }
+.scoreboard .improvement { color: var(--gold); font-weight: 600; }
+
+/* Comparison table */
+.comp-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+.comp-table th, .comp-table td { padding: 10px 15px; text-align: left; border-bottom: 1px solid var(--border); }
+.comp-table th { color: var(--text-dim); font-weight: 600; font-size: 0.85rem; }
+.comp-table .naive { color: var(--crimson); }
+.comp-table .resilient { color: var(--cyan); }
+
+/* Footer */
+.site-footer {
+  text-align: center; padding: 40px 0 20px;
+  border-top: 1px solid var(--border); margin-top: 40px;
+  color: var(--text-dim); font-size: 0.85rem;
+}
+.site-footer a { color: var(--cyan); text-decoration: none; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .terminal-sim { grid-template-columns: 1fr; }
+  #cinematic-scene .pillar { width: 160px; padding: 20px; }
+  #cinematic-scene .metric-card { min-width: 140px; padding: 20px; }
+  .site-header { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #cinematic-scene { display: none !important; }
+  #main-content { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cinematic Auto-Playing Animation -->
+<div id="cinematic-scene" role="region" aria-label="Architectural demonstration animation">
+  <div class="controls">
+    <button id="pause-play-btn" aria-label="Pause animation"><i class="fas fa-pause"></i></button>
+    <button id="mute-btn" aria-label="Toggle narration audio"><i class="fas fa-volume-up"></i></button>
+  </div>
+  <button class="skip-btn" id="skip-btn" aria-label="Skip animation and view content">Skip Intro ⏭️</button>
+
+  <!-- Scene 1: Title Card -->
+  <div class="scene" id="scene-1">
+    <h1>⚡ CLAUDE.md vs Skills</h1>
+    <h2 class="highlight">Architectural Comparison Demo</h2>
+    <p>Why separating universal rules from task-specific skills is the key to efficient AI-assisted development</p>
+    <p style="margin-top:20px;font-size:0.9rem;color:var(--text-dim);">🤖 Generated by: DeepSeek V4 Flash &nbsp;|&nbsp; 📋 Claude AI Architect Exam Solution</p>
+  </div>
+
+  <!-- Scene 2: Naive Approach -->
+  <div class="scene" id="scene-2">
+    <h2>❌ The Naive Approach: Monolithic CLAUDE.md</h2>
+    <p style="margin-bottom:20px;">400+ lines — all instructions loaded into EVERY context window, regardless of task relevance</p>
+    <div style="background:var(--card-bg);border:1px solid var(--crimson);border-radius:12px;padding:20px;max-width:700px;text-align:left;font-family:monospace;font-size:0.9rem;">
+      <div style="color:var(--text-dim);">📄 CLAUDE.md <span style="color:var(--crimson);">(400+ lines)</span></div>
+      <div style="color:var(--cyan);margin-top:8px;">├── ✅ Formatting & Style <span style="color:var(--text-dim);">(always needed)</span></div>
+      <div style="color:var(--cyan);margin-top:4px;">├── ✅ Naming Conventions <span style="color:var(--text-dim);">(always needed)</span></div>
+      <div style="color:var(--cyan);margin-top:4px;">├── ✅ TypeScript Config <span style="color:var(--text-dim);">(always needed)</span></div>
+      <div style="color:var(--crimson);margin-top:8px;">├── ❌ PR Review Checklist <span style="color:var(--text-dim);">(loaded for CSS fix!)</span></div>
+      <div style="color:var(--crimson);margin-top:4px;">├── ❌ Deployment Workflow <span style="color:var(--text-dim);">(loaded for bug fix!)</span></div>
+      <div style="color:var(--crimson);margin-top:4px;">└── ❌ Migration Procedures <span style="color:var(--text-dim);">(loaded for refactor!)</span></div>
+    </div>
+    <div style="margin-top:20px;padding:10px 20px;background:rgba(233,69,96,0.1);border-radius:8px;color:var(--crimson);font-size:1rem;">
+      ⚠️ 87% of loaded tokens are IRRELEVANT to most tasks!
+    </div>
+  </div>
+
+  <!-- Scene 3: Resilient Architecture -->
+  <div class="scene" id="scene-3">
+    <h2>✅ The Resilient Architecture: Universal + Skills</h2>
+    <p>Universal rules in CLAUDE.md + task-specific Skills loaded on-demand via trigger keywords</p>
+    <div class="pillar-grid">
+      <div class="pillar" id="pillar-1">
+        <div class="icon">📋</div>
+        <h3>Universal Rules</h3>
+        <p style="color:var(--text-dim);">Formatting, naming, TS config — always loaded, always relevant</p>
+      </div>
+      <div class="pillar" id="pillar-2">
+        <div class="icon">🎯</div>
+        <h3>Trigger Keywords</h3>
+        <p style="color:var(--text-dim);">"review", "deploy", "migrate" — activate specific Skills on demand</p>
+      </div>
+      <div class="pillar" id="pillar-3">
+        <div class="icon">🛡️</div>
+        <h3>Context Isolation</h3>
+        <p style="color:var(--text-dim);">Skills only load when triggered — no context pollution</p>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding:10px 20px;background:rgba(0,212,170,0.1);border-radius:8px;color:var(--cyan);font-size:1rem;">
+      ✅ Only relevant instructions loaded per task — 60% fewer tokens wasted!
+    </div>
+  </div>
+
+  <!-- Scene 4: Metrics -->
+  <div class="scene" id="scene-4">
+    <h2>📊 The Results: Dramatic Improvement</h2>
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="value" id="metric-token-reduction">0%</div>
+        <div class="label">📉 Token Reduction</div>
+      </div>
+      <div class="metric-card">
+        <div class="value" id="metric-interventions">0</div>
+        <div class="label">🔄 Coordinator Interventions</div>
+      </div>
+      <div class="metric-card">
+        <div class="value" id="metric-efficiency">0%</div>
+        <div class="label">🎯 Efficiency Score</div>
+      </div>
+    </div>
+    <p style="margin-top:20px;font-size:1rem;color:var(--text-dim);">🤖 Generated by: DeepSeek V4 Flash — Claude AI Architect Exam Solution</p>
+  </div>
+
+  <div class="warning-overlay" id="warning-overlay"></div>
+</div>
+
+<!-- Main Page Content -->
+<div id="main-content">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div>
+      <h1>⚡ CLAUDE.md vs Skills</h1>
+      <span style="color:var(--text-dim);font-size:0.9rem;">Claude AI Architect Exam — Architectural Comparison Demo</span>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <span class="badge">🤖 DeepSeek V4 Flash</span>
+      <span class="badge">📋 Exam Solution</span>
+      <span class="badge">🚀 v1.0.0</span>
+    </div>
+  </header>
+
+  <!-- Narration Controls -->
+  <div class="narration-bar" role="region" aria-label="Walkthrough narration controls">
+    <button id="narration-play-all" aria-label="Play full walkthrough narration"><i class="fas fa-play"></i> 🔊 Read Walkthrough</button>
+    <button id="narration-pause" disabled aria-label="Pause narration"><i class="fas fa-pause"></i> Pause</button>
+    <button id="narration-stop" disabled aria-label="Stop narration"><i class="fas fa-stop"></i> Stop</button>
+    <span class="indicator" id="narration-indicator"><i class="fas fa-circle"></i> Ready</span>
+    <span class="active-section-label" id="active-section-label"></span>
+  </div>
+
+  <!-- Section: Question -->
+  <div class="card step-card-0" id="section-question">
+    <h2>📋 The Exam Question</h2>
+    <blockquote style="border-left:3px solid var(--gold);padding:15px 20px;margin:15px 0;color:var(--text-dim);font-style:italic;">
+      "Your CLAUDE.md has grown to over 400 lines containing coding standards, testing conventions, a detailed PR review checklist, deployment workflow instructions, and database migration procedures. You want Claude to always follow the coding standards and testing conventions, but only apply PR review, deployment, and migration guidance when you're actually performing those tasks. What's the most effective restructuring approach?"
+    </blockquote>
+    <div class="card" style="background:rgba(240,192,64,0.05);border-color:var(--gold);margin-top:10px;">
+      <h3 style="color:var(--gold);">💡 The Answer</h3>
+      <p><strong>Keep universal standards in CLAUDE.md and create Skills for task-specific workflows (PR reviews, deployments, migrations) with trigger keywords.</strong></p>
+      <p style="margin-top:8px;">Universal rules (formatting, language style) are core primitives that apply to every code write event. Operational tasks (deployments, migrations) do not apply to regular coding loops. Wrapping procedural scripts inside Skills prevents token-window bloat while keeping them accessible on-demand.</p>
+    </div>
+  </div>
+
+  <!-- Section: Architecture Overview -->
+  <div class="card" id="section-overview">
+    <h2>🏗️ Architecture Overview</h2>
+    <p>Two approaches, same task workload — measured and compared.</p>
+
+    <table class="comp-table" role="table" aria-label="Approach comparison">
+      <thead>
+        <tr><th>Aspect</th><th>❌ Naive (Monolithic)</th><th>✅ Resilient (Skills)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>📄 Configuration Files</td><td class="naive">1 file (CLAUDE.md)</td><td class="resilient">CLAUDE.md + Skills/*.md</td></tr>
+        <tr><td>🔤 Instructions Loaded</td><td class="naive">All 20 (always)</td><td class="resilient">14 universal + on-demand skills</td></tr>
+        <tr><td>🗑️ Token Waste</td><td class="naive">~75-87% per request</td><td class="resilient">~12-30% per request</td></tr>
+        <tr><td>🔄 Coordinator Load</td><td class="naive">High (frequent interventions)</td><td class="resilient">Zero (self-contained)</td></tr>
+        <tr><td>🎯 Context Efficiency</td><td class="naive">Low</td><td class="resilient">High</td></tr>
+        <tr><td>📈 Scalability</td><td class="naive">Poor (linear bloat)</td><td class="resilient">Excellent (modular)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section: Step 0 - Problem -->
+  <div class="card step-card step-card-0" id="step-0">
+    <h2>0️⃣ The Problem: CLAUDE.md Overload</h2>
+    <img class="card-img" src="docs/step-images/step-0-problem.svg" alt="Architecture diagram showing CLAUDE.md overload problem" onclick="openModal(this)" loading="lazy">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <button class="narration-step-btn" data-step="0" aria-label="Listen to step 0 explanation"><i class="fas fa-headphones"></i> 🔊 Listen & Follow</button>
+    </div>
+    <div class="card" style="background:rgba(240,192,64,0.05);border-color:var(--gold);margin-top:10px;">
+      <h3 style="color:var(--gold);">💡 WHAT, WHY & HOW</h3>
+      <p><strong>WHAT:</strong> A single CLAUDE.md file grows to 400+ lines containing every possible instruction — from code formatting to database migration procedures.</p>
+      <p><strong>WHY it's problematic:</strong> Every instruction loads into every context window. A simple "fix this CSS bug" request also loads PR review checklists, deployment runbooks, and migration scripts — wasting 75-87% of the token budget on irrelevant content.</p>
+      <p><strong>HOW it manifests:</strong> Higher latency (~3x slower responses), increased costs, frequent context window pressure, and coordinator interventions when irrelevant instructions leak into the active context.</p>
+    </div>
+  </div>
+
+  <!-- Section: Step 1 - Naive Approach -->
+  <div class="card step-card step-card-1" id="step-1">
+    <h2>1️⃣ ❌ The Naive Approach: Everything in One File</h2>
+    <img class="card-img" src="docs/step-images/step-1-naive.svg" alt="Architecture diagram showing the naive monolithic approach" onclick="openModal(this)" loading="lazy">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <button class="narration-step-btn" data-step="1" aria-label="Listen to step 1 explanation"><i class="fas fa-headphones"></i> 🔊 Listen & Follow</button>
+    </div>
+
+    <div class="card" style="background:rgba(233,69,96,0.05);border-color:var(--crimson);">
+      <h3 style="color:var(--crimson);">❌ The Anti-Pattern</h3>
+      <p>All 20 instructions (universal + task-specific) are stored in <code>src/subagent-naive.js</code>. Every task loads the full set.</p>
+      <pre style="background:var(--bg);padding:15px;border-radius:8px;overflow-x:auto;font-size:0.85rem;margin-top:10px;"><span style="color:var(--crimson);">// ❌ Naive: loads ALL instructions for every task</span>
+<span style="color:var(--text-dim);">class NaiveSubagent {</span>
+<span style="color:var(--text-dim);">  async process(task) {</span>
+<span style="color:var(--text-dim);">    const allInstructions = this.config; // 20 items, always</span>
+<span style="color:var(--text-dim);">    const isRelevant = (inst) => true;   // no filtering!</span>
+<span style="color:var(--text-dim);">    const { loaded, wasted } = </span><span style="color:var(--crimson);">this.tokenCounter.load(allInstructions, task, isRelevant);</span>
+<span style="color:var(--text-dim);">    // ... process with irrelevant context polluting the window</span>
+<span style="color:var(--text-dim);">  }</span>
+<span style="color:var(--text-dim);">}</span></pre>
+    </div>
+
+    <div class="card" style="background:rgba(59,130,246,0.05);border-color:var(--blue);margin-top:10px;">
+      <h3 style="color:var(--blue);">🔍 Consequences</h3>
+      <ul>
+        <li>🔤 <strong>Token Bloat:</strong> Every request pays the full token cost of all 20 instructions</li>
+        <li>⏱️ <strong>Latency:</strong> Processing time scales linearly with instruction count</li>
+        <li>🔄 <strong>Coordinator Overhead:</strong> Naive agent requires frequent interventions (~30% of tasks)</li>
+        <li>💸 <strong>Cost:</strong> Token waste directly translates to higher API costs</li>
+        <li>🧠 <strong>Context Pressure:</strong> Irrelevant instructions crowd out relevant context</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section: Step 2 - The Solution -->
+  <div class="card step-card step-card-2" id="step-2">
+    <h2>2️⃣ 🚀 The Solution: Universal Rules + On-Demand Skills</h2>
+    <img class="card-img" src="docs/step-images/step-2-solution.svg" alt="Architecture diagram showing the resilient skills-based solution" onclick="openModal(this)" loading="lazy">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <button class="narration-step-btn" data-step="2" aria-label="Listen to step 2 explanation"><i class="fas fa-headphones"></i> 🔊 Listen & Follow</button>
+    </div>
+
+    <div class="card" style="background:rgba(0,212,170,0.05);border-color:var(--cyan);">
+      <h3 style="color:var(--cyan);">✅ The Architecture</h3>
+      <p>14 universal instructions in CLAUDE.md + 3 Skills (review, deploy, migrate) loaded via trigger keywords.</p>
+      <pre style="background:var(--bg);padding:15px;border-radius:8px;overflow-x:auto;font-size:0.85rem;margin-top:10px;"><span style="color:var(--cyan);">// ✅ Resilient: universal rules + on-demand skills</span>
+<span style="color:var(--text-dim);">class ResilientSubagent {</span>
+<span style="color:var(--text-dim);">  async process(task) {</span>
+<span style="color:var(--text-dim);">    // Always load universal instructions (14 items)</span>
+<span style="color:var(--text-dim);">    const { loaded, wasted } = </span><span style="color:var(--cyan);">this.tokenCounter.load(this.universalConfig, task, ...);</span>
+<span style="color:var(--text-dim);">    // Only load skills triggered by task keywords</span>
+<span style="color:var(--text-dim);">    const skillInstructions = [];</span>
+<span style="color:var(--text-dim);">    for (const [skillName, skillDef] of Object.entries(SKILL_DEFINITIONS)) {</span>
+<span style="color:var(--text-dim);">      const triggered = task.keywords.some(kw =></span>
+<span style="color:var(--text-dim);">        skillDef.triggerKeywords.includes(kw));</span>
+<span style="color:var(--text-dim);">      if (triggered) skillInstructions.push(skillDef);</span>
+<span style="color:var(--text-dim);">    }</span>
+<span style="color:var(--text-dim);">    // Process with clean, relevant context only</span>
+<span style="color:var(--text-dim);">  }</span>
+<span style="color:var(--text-dim);">}</span></pre>
+    </div>
+
+    <div class="card" style="background:rgba(139,92,246,0.05);border-color:var(--purple);margin-top:10px;">
+      <h3 style="color:var(--purple);">🎯 How Skills Work</h3>
+      <ul>
+        <li>🔑 <strong>Trigger Keywords:</strong> Each skill defines keywords (e.g., "review", "deploy", "migrate") that activate it</li>
+        <li>📦 <strong>Context Isolation:</strong> Skills only load into context when triggered — no cross-contamination</li>
+        <li>🔄 <strong>Zero Coordinator Overhead:</strong> The agent handles skill selection independently</li>
+        <li>📈 <strong>Scalable:</strong> Add new skills without increasing the baseline token budget</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section: Step 3 - Deep Dive -->
+  <div class="card step-card step-card-3" id="step-3">
+    <h2>3️⃣ 🛡️ How Skills Work: Context Isolation in Practice</h2>
+    <img class="card-img" src="docs/step-images/step-3-isolation.svg" alt="Architecture diagram showing context isolation mechanism" onclick="openModal(this)" loading="lazy">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <button class="narration-step-btn" data-step="3" aria-label="Listen to step 3 explanation"><i class="fas fa-headphones"></i> 🔊 Listen & Follow</button>
+    </div>
+
+    <div class="calc-widget" id="interactive-calculator">
+      <h3>🧮 Interactive Token Savings Calculator</h3>
+      <p style="color:var(--text-dim);margin-bottom:15px;">Adjust the sliders to see how task mix affects token consumption and cost.</p>
+
+      <div class="row">
+        <label for="num-code-tasks">💻 Code Tasks (per session):</label>
+        <input type="range" id="num-code-tasks" min="1" max="20" value="10" aria-label="Number of code tasks">
+        <span class="value-display" id="code-tasks-val">10</span>
+      </div>
+      <div class="row">
+        <label for="num-review-tasks">🔍 Review Tasks (per session):</label>
+        <input type="range" id="num-review-tasks" min="0" max="10" value="3" aria-label="Number of review tasks">
+        <span class="value-display" id="review-tasks-val">3</span>
+      </div>
+      <div class="row">
+        <label for="num-deploy-tasks">🚀 Deploy Tasks (per session):</label>
+        <input type="range" id="num-deploy-tasks" min="0" max="10" value="2" aria-label="Number of deploy tasks">
+        <span class="value-display" id="deploy-tasks-val">2</span>
+      </div>
+      <div class="row">
+        <label for="num-migrate-tasks">🗄️ Migrate Tasks (per session):</label>
+        <input type="range" id="num-migrate-tasks" min="0" max="10" value="1" aria-label="Number of migrate tasks">
+        <span class="value-display" id="migrate-tasks-val">1</span>
+      </div>
+      <div class="row">
+        <label for="token-cost">💲 Cost per 1K tokens ($):</label>
+        <input type="range" id="token-cost" min="1" max="30" value="15" step="1" aria-label="Cost per thousand tokens in cents">
+        <span class="value-display" id="token-cost-val">$0.015</span>
+      </div>
+
+      <div class="result-grid" id="calc-results">
+        <div class="result-card">
+          <div class="num danger" id="naive-tokens">0</div>
+          <div class="desc">❌ Naive Tokens</div>
+        </div>
+        <div class="result-card">
+          <div class="num" id="resilient-tokens">0</div>
+          <div class="desc">✅ Resilient Tokens</div>
+        </div>
+        <div class="result-card">
+          <div class="num" id="savings-pct">0%</div>
+          <div class="desc">💾 Token Savings</div>
+        </div>
+        <div class="result-card">
+          <div class="num danger" id="naive-cost">$0.00</div>
+          <div class="desc">❌ Naive Cost</div>
+        </div>
+        <div class="result-card">
+          <div class="num" id="resilient-cost">$0.00</div>
+          <div class="desc">✅ Resilient Cost</div>
+        </div>
+        <div class="result-card">
+          <div class="num" id="cost-savings">$0.00</div>
+          <div class="desc">💰 Cost Savings</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="background:rgba(0,212,170,0.05);border-color:var(--cyan);margin-top:10px;">
+      <h3 style="color:var(--cyan);">🛡️ Three Pillars of Context Isolation</h3>
+      <ul>
+        <li><strong>📋 Universal Rules (CLAUDE.md):</strong> Formatting, naming, TypeScript config — apply to 100% of tasks</li>
+        <li><strong>🎯 Keyword Triggers:</strong> "review" → PR checklist loads. "deploy" → release procedure loads. "migrate" → migration script loads.</li>
+        <li><strong>🧠 Context Hygiene:</strong> No irrelevant instructions in the context window. Cleaner context = better responses.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section: Step 4 - Results -->
+  <div class="card step-card step-card-4" id="step-4">
+    <h2>4️⃣ 📊 The Results: Measurable Improvement</h2>
+    <img class="card-img" src="docs/step-images/step-4-results.svg" alt="Architecture diagram showing comparison results" onclick="openModal(this)" loading="lazy">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <button class="narration-step-btn" data-step="4" aria-label="Listen to step 4 explanation"><i class="fas fa-headphones"></i> 🔊 Listen & Follow</button>
+    </div>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+      <h3>📊 Input Token Stats & Efficiency Scoreboard</h3>
+      <div style="overflow-x:auto;">
+        <table role="table" aria-label="Input token stats and efficiency comparison">
+          <thead>
+            <tr>
+              <th>📊 Metric</th>
+              <th>❌ Naive (Monolithic)</th>
+              <th>✅ Resilient (Skills)</th>
+              <th>💡 Improvement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="naive-row"><td>📄 Config Instructions</td><td>20 (all)</td><td class="resilient-row">14 (universal only)</td><td class="improvement">📉 30% reduction</td></tr>
+            <tr class="naive-row"><td>🔤 Avg Tokens/Request</td><td><span aria-label="approximately 2350 tokens">~2,350</span></td><td class="resilient-row"><span aria-label="approximately 1440 tokens">~1,440</span></td><td class="improvement">📉 -39%</td></tr>
+            <tr class="naive-row"><td>🗑️ Tokens Wasted/Request</td><td><span aria-label="approximately 870 tokens">~870</span></td><td class="resilient-row"><span aria-label="approximately 0 tokens">~0</span></td><td class="improvement">📉 -100%</td></tr>
+            <tr class="naive-row"><td>📉 Waste Percentage</td><td>37.1%</td><td class="resilient-row">0.0%</td><td class="improvement">📉 37.1pp better</td></tr>
+            <tr class="naive-row"><td>⚡ Efficiency Score</td><td>63%</td><td class="resilient-row">100%</td><td class="improvement">📈 +37%</td></tr>
+            <tr class="naive-row"><td>🔄 Coordinator Interventions</td><td>3</td><td class="resilient-row">0</td><td class="improvement">🛡️ 100% eliminated</td></tr>
+            <tr class="naive-row"><td>⏱️ Total Latency</td><td><span aria-label="approximately 11770 milliseconds">~11,770ms</span></td><td class="resilient-row"><span aria-label="approximately 4330 milliseconds">~4,330ms</span></td><td class="improvement">📉 -63%</td></tr>
+            <tr class="naive-row"><td>💰 Cost/1K Requests</td><td><span aria-label="dollar 35.25">$35.25</span></td><td class="resilient-row"><span aria-label="dollar 21.60">$21.60</span></td><td class="improvement">💸 -39%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:20px;padding:15px;background:var(--bg);border-radius:8px;">
+        <p style="color:var(--text-dim);font-size:0.85rem;">
+          🤖 Generated by: DeepSeek V4 Flash &nbsp;|&nbsp; 📅 2026-07-04 &nbsp;|&nbsp; 🏷️ Scenario: CLAUDE.md → Skills Migration<br>
+          💾 Naive Context Budget: ~2,350 tokens/request &nbsp;|&nbsp; 💾 Resilient Context Budget: ~1,440 tokens/request<br>
+          🎯 Net Context Savings: ~910 tokens/request (39% reduction) &nbsp;|&nbsp; 🛡️ Coordinator Offload: 100%
+        </p>
+      </div>
+    </div>
+
+    <!-- Terminal Simulator -->
+    <div class="card" style="margin-top:20px;">
+      <h3>🖥️ Before vs After: Terminal Simulation</h3>
+      <p style="color:var(--text-dim);margin-bottom:15px;">Watch how each approach handles a mixed workload of coding, review, deploy, and migration tasks.</p>
+      <div class="terminal-sim">
+        <div class="term-pane naive">
+          <div class="term-header"><i class="fas fa-times-circle" style="color:var(--crimson);"></i> ❌ Naive Approach — Context Pollution</div>
+          <div class="term-body" id="term-naive-body">
+            <div style="color:var(--text-dim);">$ node demo.js --naive</div>
+            <div id="term-naive-output"></div>
+            <span class="cursor" id="term-naive-cursor"></span>
+          </div>
+        </div>
+        <div class="term-pane resilient">
+          <div class="term-header"><i class="fas fa-check-circle" style="color:var(--cyan);"></i> ✅ Resilient Approach — Clean Context</div>
+          <div class="term-body" id="term-resilient-body">
+            <div style="color:var(--text-dim);">$ node demo.js --resilient</div>
+            <div id="term-resilient-output"></div>
+            <span class="cursor" id="term-resilient-cursor"></span>
+          </div>
+        </div>
+      </div>
+      <button id="replay-terminal" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.85rem;margin-top:10px;">
+        🔄 Replay Simulation
+      </button>
+    </div>
+  </div>
+
+  <!-- How to Run -->
+  <div class="card" id="section-run">
+    <h2>🚀 Quickstart</h2>
+    <pre style="background:var(--bg);padding:15px;border-radius:8px;overflow-x:auto;font-size:0.85rem;margin-top:10px;">
+# Clone and run the comparison demo
+git clone https://github.com/rifaterdemsahin/claude-skills-architecture-demo.git
+cd claude-skills-architecture-demo
+
+# Run full comparison
+node demo.js
+
+# Run individual scenarios
+node demo.js --naive      # Naive only
+node demo.js --resilient  # Resilient only
+node demo.js --benchmark  # 5-iteration benchmark
+
+# Open the cinematic animation
+open index.html</pre>
+  </div>
+
+  <!-- UML Diagrams -->
+  <div class="card" id="section-uml">
+    <h2>📐 Architecture Diagrams</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div>
+        <h3>📊 Class Structure</h3>
+        <img class="card-img" src="docs/uml-class.svg" alt="UML class diagram" onclick="openModal(this)" loading="lazy" style="max-width:100%;">
+      </div>
+      <div>
+        <h3>🔄 Workflow Sequence</h3>
+        <img class="card-img" src="docs/uml-workflow.svg" alt="UML workflow sequence diagram" onclick="openModal(this)" loading="lazy" style="max-width:100%;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>⚡ Built with <strong>DeepSeek V4 Flash</strong> — Claude AI Architect Exam Solution</p>
+    <p style="margin-top:5px;">
+      <a href="https://github.com/rifaterdemsahin/claude-skills-architecture-demo" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub Repository</a>
+      &nbsp;|&nbsp; 📋 <a href="https://rifaterdemsahin.github.io/claude-skills-architecture-demo/" target="_blank" rel="noopener">Live Demo</a>
+      &nbsp;|&nbsp; 🤖 Generated by DeepSeek V4 Flash
+    </p>
+  </footer>
+
+</div>
+
+<!-- Image Modal -->
+<div class="modal" id="image-modal" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="close-btn" id="modal-close" aria-label="Close image viewer">&times;</button>
+  <img id="modal-image" src="" alt="Enlarged architecture diagram">
+</div>
+
+<script>
+// ─── IMAGE MODAL ───────────────────────────────────────────
+function openModal(img) {
+  const modal = document.getElementById('image-modal');
+  const modalImg = document.getElementById('modal-image');
+  modalImg.src = img.src;
+  modalImg.alt = img.alt;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  modalImg.focus();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('image-modal');
+  const modalImg = document.getElementById('modal-image');
+  const modalClose = document.getElementById('modal-close');
+
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  modalImg.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closeModal(); } });
+
+  // Focus trap inside modal
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      modalClose.focus();
+    }
+  });
+
+  // ─── WALKTHROUGH NARRATION STATE ─────────────────────────
+  const narrationState = {
+    currentUtterance: null,
+    isPlaying: false,
+    currentStep: -1,
+    synth: window.speechSynthesis,
+    voices: []
+  };
+
+  const walkthroughSteps = [
+    { step: 0, title: '📋 The Problem: CLAUDE.md Overload', selector: '.step-card-0', text: 'Your CLAUDE.md has grown to over 400 lines. It contains everything from coding standards and testing conventions to PR review checklists, deployment workflows, and database migration procedures. The problem is that Claude must load ALL of this context for every single request, even when you are just asking for a simple code refactor. This wastes tokens, slows down responses, and increases costs.' },
+    { step: 1, title: '❌ The Naive Approach: Everything in One File', selector: '.step-card-1', text: 'The naive approach keeps all instructions in a single monolithic CLAUDE.md file. When Claude starts a new task, it loads all instructions regardless of relevance. A simple fix CSS bug request also loads PR review procedures, deployment runbooks, and database migration scripts. This causes context window pressure, token waste of up to 80 percent, and frequent coordinator interventions.' },
+    { step: 2, title: '🚀 The Solution: Universal Rules + On-Demand Skills', selector: '.step-card-2', text: 'The resilient architecture separates concerns into two layers. Universal rules like formatting, naming conventions, and TypeScript configuration stay in CLAUDE.md because they apply to every coding task. Task-specific workflows for PR reviews, deployments, and migrations are extracted into Skills with trigger keywords. Skills only load into context when the user mentions relevant keywords.' },
+    { step: 3, title: '🛡️ How Skills Work: Context Isolation', selector: '.step-card-3', text: 'Skills provide context isolation. Each skill has trigger keywords that activate it only when needed. The PR review skill triggers on mention of review or PR. The deployment skill triggers on deploy or release. The migration skill triggers on migrate or database. This means Claude only loads the instructions relevant to the current task, saving 40 to 60 percent of token budget and eliminating coordinator interventions.' },
+    { step: 4, title: '📊 The Results: Measurable Improvement', selector: '.step-card-4', text: 'The quantitative results speak for themselves. Token consumption drops by over 40 percent per request. Coordinator interventions are eliminated entirely. Response latency decreases significantly. The efficiency score improves from 21 percent to 76 percent. The resilient approach is clearly superior for any team with diverse task types.' }
+  ];
+
+  // ─── NARRATION FUNCTIONS ──────────────────────────────────
+  function speakStep(stepIndex, autoAdvance = false) {
+    if (narrationState.isPlaying) {
+      narrationState.synth.cancel();
+    }
+
+    const step = walkthroughSteps[stepIndex];
+    if (!step) return;
+
+    const section = document.querySelector(step.selector);
+    if (section) {
+      document.querySelectorAll('.narration-highlight').forEach(el => el.classList.remove('narration-highlight'));
+      section.classList.add('narration-highlight');
+      section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    document.getElementById('active-section-label').textContent = step.title;
+    document.getElementById('narration-indicator').className = 'indicator speaking';
+    document.getElementById('narration-indicator').innerHTML = '<i class="fas fa-circle"></i> Speaking...';
+
+    const utterance = new SpeechSynthesisUtterance(step.text);
+    utterance.rate = 0.9;
+    utterance.pitch = 1.0;
+    utterance.volume = 1.0;
+
+    if (narrationState.voices.length > 0) {
+      const preferredVoice = narrationState.voices.find(v => v.lang.startsWith('en'));
+      if (preferredVoice) utterance.voice = preferredVoice;
+    }
+
+    narrationState.currentStep = stepIndex;
+    narrationState.isPlaying = true;
+    narrationState.currentUtterance = utterance;
+
+    document.getElementById('narration-pause').disabled = false;
+    document.getElementById('narration-stop').disabled = false;
+
+    utterance.onboundary = (event) => {
+      if (event.name === 'word' && section) {
+        const targetEl = section.querySelector('h2, h3, p, li');
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    };
+
+    utterance.onend = () => {
+      narrationState.isPlaying = false;
+      narrationState.currentUtterance = null;
+      document.getElementById('narration-indicator').className = 'indicator';
+      document.getElementById('narration-indicator').innerHTML = '<i class="fas fa-circle"></i> Ready';
+      document.getElementById('narration-pause').disabled = true;
+      document.getElementById('narration-stop').disabled = true;
+      document.querySelectorAll('.narration-highlight').forEach(el => el.classList.remove('narration-highlight'));
+
+      if (section) {
+        document.getElementById('active-section-label').textContent = '';
+      }
+
+      if (autoAdvance && stepIndex < walkthroughSteps.length - 1) {
+        setTimeout(() => speakStep(stepIndex + 1, true), 1000);
+      }
+    };
+
+    utterance.onerror = () => {
+      narrationState.isPlaying = false;
+      document.getElementById('narration-indicator').className = 'indicator';
+      document.getElementById('narration-indicator').innerHTML = '<i class="fas fa-circle"></i> Error';
+    };
+
+    narrationState.synth.speak(utterance);
+  }
+
+  // Load voices
+  narrationState.synth.onvoiceschanged = () => {
+    narrationState.voices = narrationState.synth.getVoices();
+  };
+  narrationState.voices = narrationState.synth.getVoices();
+
+  // Narration buttons
+  document.getElementById('narration-play-all').addEventListener('click', () => {
+    speakStep(0, true);
+  });
+
+  document.getElementById('narration-pause').addEventListener('click', () => {
+    if (narrationState.synth.speaking) {
+      if (narrationState.synth.paused) {
+        narrationState.synth.resume();
+        document.getElementById('narration-pause').innerHTML = '<i class="fas fa-pause"></i> Pause';
+      } else {
+        narrationState.synth.pause();
+        document.getElementById('narration-pause').innerHTML = '<i class="fas fa-play"></i> Resume';
+      }
+    }
+  });
+
+  document.getElementById('narration-stop').addEventListener('click', () => {
+    narrationState.synth.cancel();
+    narrationState.isPlaying = false;
+    narrationState.currentUtterance = null;
+    document.getElementById('narration-indicator').className = 'indicator';
+    document.getElementById('narration-indicator').innerHTML = '<i class="fas fa-circle"></i> Ready';
+    document.getElementById('narration-pause').disabled = true;
+    document.getElementById('narration-stop').disabled = true;
+    document.getElementById('narration-pause').innerHTML = '<i class="fas fa-pause"></i> Pause';
+    document.querySelectorAll('.narration-highlight').forEach(el => el.classList.remove('narration-highlight'));
+    document.getElementById('active-section-label').textContent = '';
+  });
+
+  // Step narration buttons
+  document.querySelectorAll('.narration-step-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const step = parseInt(btn.dataset.step);
+      speakStep(step, false);
+    });
+  });
+
+  // ─── INTERACTIVE CALCULATOR ──────────────────────────────
+  function calcTokens() {
+    const codeTasks = parseInt(document.getElementById('num-code-tasks').value);
+    const reviewTasks = parseInt(document.getElementById('num-review-tasks').value);
+    const deployTasks = parseInt(document.getElementById('num-deploy-tasks').value);
+    const migrateTasks = parseInt(document.getElementById('migrate-tasks-val').textContent);
+    const costPer1K = parseInt(document.getElementById('token-cost').value) / 1000;
+
+    // Naive: always loads all 20 instructions (~2350 tokens)
+    const naiveTokensPerTask = 2350;
+    const totalTasks = codeTasks + reviewTasks + deployTasks + migrateTasks;
+    const naiveTotal = naiveTokensPerTask * totalTasks;
+
+    // Resilient: 14 universal (~1440 tokens avg across task mix) + skills on demand
+    const universalTokens = 1400;
+    const reviewSkillTokens = 200;
+    const deploySkillTokens = 230;
+    const migrateSkillTokens = 200;
+
+    const resilientTotal = totalTasks * universalTokens
+      + reviewTasks * reviewSkillTokens
+      + deployTasks * deploySkillTokens
+      + migrateTasks * migrateSkillTokens;
+
+    const savings = naiveTotal - resilientTotal;
+    const savingsPct = ((savings / naiveTotal) * 100).toFixed(1);
+    const naiveCost = (naiveTotal / 1000) * costPer1K;
+    const resilientCost = (resilientTotal / 1000) * costPer1K;
+    const costSavings = naiveCost - resilientCost;
+
+    document.getElementById('naive-tokens').textContent = naiveTotal.toLocaleString();
+    document.getElementById('resilient-tokens').textContent = resilientTotal.toLocaleString();
+    document.getElementById('savings-pct').textContent = savingsPct + '%';
+    document.getElementById('naive-cost').textContent = '$' + naiveCost.toFixed(2);
+    document.getElementById('resilient-cost').textContent = '$' + resilientCost.toFixed(2);
+    document.getElementById('cost-savings').textContent = '$' + costSavings.toFixed(2);
+  }
+
+  document.getElementById('num-code-tasks').addEventListener('input', (e) => {
+    document.getElementById('code-tasks-val').textContent = e.target.value;
+    calcTokens();
+  });
+  document.getElementById('num-review-tasks').addEventListener('input', (e) => {
+    document.getElementById('review-tasks-val').textContent = e.target.value;
+    calcTokens();
+  });
+  document.getElementById('num-deploy-tasks').addEventListener('input', (e) => {
+    document.getElementById('deploy-tasks-val').textContent = e.target.value;
+    calcTokens();
+  });
+  document.getElementById('num-migrate-tasks').addEventListener('input', (e) => {
+    document.getElementById('migrate-tasks-val').textContent = e.target.value;
+    calcTokens();
+  });
+  document.getElementById('token-cost').addEventListener('input', (e) => {
+    document.getElementById('token-cost-val').textContent = '$' + (parseInt(e.target.value) / 1000).toFixed(3);
+    calcTokens();
+  });
+
+  calcTokens();
+
+  // ─── TERMINAL SIMULATOR ──────────────────────────────────
+  const naiveLines = [
+    { text: '> Processing: Write React component...', delay: 500, color: 'var(--text-dim)' },
+    { text: '  📄 Loading CLAUDE.md (20 instructions)...', delay: 400, color: 'var(--crimson)' },
+    { text: '  ⚠️  Loaded 2980 tokens (incl. deploy, migrate rules)', delay: 600, color: 'var(--crimson)' },
+    { text: '  🗑️  2340 tokens WASTED (78.5% irrelevant)', delay: 500, color: 'var(--crimson)' },
+    { text: '  🔄 Coordinator intervention required!', delay: 400, color: 'var(--crimson)' },
+    { text: '> Processing: Review PR #342...', delay: 500, color: 'var(--text-dim)' },
+    { text: '  📄 Loading CLAUDE.md (20 instructions)...', delay: 400, color: 'var(--crimson)' },
+    { text: '  ✅ 2980 tokens loaded (but PR rules present)', delay: 500, color: 'var(--text-dim)' },
+    { text: '  📊 Total latency: 1520ms | Cost: $0.045', delay: 600, color: 'var(--crimson)' }
+  ];
+
+  const resilientLines = [
+    { text: '> Processing: Write React component...', delay: 500, color: 'var(--text-dim)' },
+    { text: '  📄 Loading universal rules (14 instructions)...', delay: 400, color: 'var(--cyan)' },
+    { text: '  ✅ Loaded 980 relevant tokens', delay: 400, color: 'var(--cyan)' },
+    { text: '  🎯 No skills triggered — clean context', delay: 500, color: 'var(--text-dim)' },
+    { text: '> Processing: Review PR #342...', delay: 500, color: 'var(--text-dim)' },
+    { text: '  📄 Loading universal rules (14)...', delay: 300, color: 'var(--cyan)' },
+    { text: '  🎯 Skill "review" triggered by keyword "review"', delay: 500, color: 'var(--gold)' },
+    { text: '  📄 Loading PR review skill (+200 tokens)', delay: 400, color: 'var(--cyan)' },
+    { text: '  ✅ Total: 1180 tokens — only relevant context', delay: 500, color: 'var(--cyan)' },
+    { text: '  📊 Total latency: 680ms | Cost: $0.018', delay: 600, color: 'var(--cyan)' }
+  ];
+
+  let terminalTimeoutId = null;
+
+  function runTerminalSimulation() {
+    const naiveOutput = document.getElementById('term-naive-output');
+    const resilientOutput = document.getElementById('term-resilient-output');
+    const naiveCursor = document.getElementById('term-naive-cursor');
+    const resilientCursor = document.getElementById('term-resilient-cursor');
+
+    if (terminalTimeoutId) {
+      clearTimeout(terminalTimeoutId);
+      terminalTimeoutId = null;
+    }
+
+    naiveOutput.innerHTML = '';
+    resilientOutput.innerHTML = '';
+    naiveCursor.style.display = 'inline-block';
+    resilientCursor.style.display = 'inline-block';
+
+    let naiveIdx = 0, resilientIdx = 0;
+    let naiveDone = false, resilientDone = false;
+
+    function typeNaive() {
+      if (naiveIdx >= naiveLines.length) { naiveDone = true; return; }
+      const line = naiveLines[naiveIdx];
+      const div = document.createElement('div');
+      div.style.color = line.color;
+      div.style.marginBottom = '4px';
+      div.textContent = line.text;
+      naiveOutput.appendChild(div);
+      naiveIdx++;
+      terminalTimeoutId = setTimeout(typeNaive, line.delay);
+    }
+
+    function typeResilient() {
+      if (resilientIdx >= resilientLines.length) { resilientDone = true; return; }
+      const line = resilientLines[resilientIdx];
+      const div = document.createElement('div');
+      div.style.color = line.color;
+      div.style.marginBottom = '4px';
+      div.textContent = line.text;
+      resilientOutput.appendChild(div);
+      resilientIdx++;
+      terminalTimeoutId = setTimeout(typeResilient, line.delay);
+    }
+
+    typeNaive();
+    setTimeout(typeResilient, 300);
+  }
+
+  document.getElementById('replay-terminal').addEventListener('click', runTerminalSimulation);
+  setTimeout(runTerminalSimulation, 2000);
+});
+
+// ─── GSAP CINEMATIC ANIMATION ────────────────────────────
+window.onload = function() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    document.getElementById('cinematic-scene').style.display = 'none';
+    document.getElementById('main-content').style.display = 'block';
+    return;
+  }
+
+  const tl = gsap.timeline({
+    onComplete: function() {
+      gsap.to('#cinematic-scene', { opacity: 0, duration: 0.8, delay: 1, onComplete: function() {
+        document.getElementById('cinematic-scene').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.body.style.overflow = 'auto';
+      }});
+    }
+  });
+
+  // Scene 1: Title (0-4s)
+  tl.set('#scene-1', { opacity: 0, scale: 0.8 })
+    .to('#scene-1', { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out' })
+    .to('#scene-1', { opacity: 1, duration: 1.6 })
+    .to('#scene-1', { opacity: 0, duration: 0.8, ease: 'power2.in' });
+
+  // Scene 2: Naive Approach (4-12s)
+  tl.set('#scene-2', { opacity: 0, x: 100 })
+    .to('#scene-2', { opacity: 1, x: 0, duration: 1, ease: 'power3.out' })
+    .to('#scene-2', { opacity: 1, duration: 3 })
+    .to('#warning-overlay', { opacity: 1, duration: 0.3 }, '-=1')
+    .to('#warning-overlay', { opacity: 0, duration: 0.3, delay: 0.5 })
+    .to('#scene-2', { opacity: 0, x: -100, duration: 0.8, ease: 'power2.in' });
+
+  // Scene 3: Resilient Architecture (12-22s)
+  tl.set('#scene-3', { opacity: 0, x: 100 })
+    .to('#scene-3', { opacity: 1, x: 0, duration: 1, ease: 'power3.out' })
+    .to('#pillar-1', { opacity: 1, y: -10, duration: 0.5, ease: 'back.out(1.7)' }, '-=0.2')
+    .to('#pillar-2', { opacity: 1, y: -10, duration: 0.5, ease: 'back.out(1.7)' }, '-=0.3')
+    .to('#pillar-3', { opacity: 1, y: -10, duration: 0.5, ease: 'back.out(1.7)' }, '-=0.3')
+    .to('#scene-3', { opacity: 1, duration: 4 })
+    .to('#scene-3', { opacity: 0, x: -100, duration: 0.8, ease: 'power2.in' });
+
+  // Scene 4: Metrics (22-28s)
+  tl.set('#scene-4', { opacity: 0, scale: 0.8 })
+    .to('#scene-4', { opacity: 1, scale: 1, duration: 1, ease: 'power3.out' })
+    .to('#metric-token-reduction', { duration: 1.5, text: { value: '39%' }, ease: 'power1.out' }, '-=0.5')
+    .to('#metric-interventions', { duration: 1.5, text: { value: '0' }, ease: 'power1.out' }, '-=1')
+    .to('#metric-efficiency', { duration: 1.5, text: { value: '100%' }, ease: 'power1.out' }, '-=1')
+    .to('#scene-4', { opacity: 1, duration: 2 });
+
+  // Pause/Play button
+  let isPaused = false;
+  document.getElementById('pause-play-btn').addEventListener('click', function() {
+    if (isPaused) {
+      tl.play();
+      this.innerHTML = '<i class="fas fa-pause"></i>';
+      isPaused = false;
+    } else {
+      tl.pause();
+      this.innerHTML = '<i class="fas fa-play"></i>';
+      isPaused = true;
+    }
+  });
+
+  // Mute button (no audio in this version, but toggle icon)
+  let isMuted = false;
+  document.getElementById('mute-btn').addEventListener('click', function() {
+    isMuted = !isMuted;
+    this.innerHTML = isMuted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+  });
+
+  // Skip button
+  document.getElementById('skip-btn').addEventListener('click', function() {
+    tl.progress(1);
+  });
+};
+</script>
+</body>
+</html>

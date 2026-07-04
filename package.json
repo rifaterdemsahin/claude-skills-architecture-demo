@@ -1,0 +1,15 @@
+{
+  "name": "claude-skills-architecture-demo",
+  "version": "1.0.0",
+  "description": "Architectural demonstration: Universal CLAUDE.md rules vs. Task-specific Skills — a Claude AI Architect Exam solution",
+  "type": "module",
+  "scripts": {
+    "start": "node demo.js",
+    "naive": "node demo.js --naive",
+    "resilient": "node demo.js --resilient",
+    "benchmark": "node demo.js --benchmark",
+    "simulator": "open index.html"
+  },
+  "keywords": ["claude", "ai-architect", "skills", "claude-md", "architecture"],
+  "license": "MIT"
+}
